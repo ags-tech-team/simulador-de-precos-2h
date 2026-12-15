@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { calc, defaults, fmtDate, keyOf, R, today } from './calc.js'
+import { calc, defaults, fmtDate, keyOf, R, resumo, today } from './calc.js'
 import { formExemplo, formVazio, toForm, toVals } from './form.js'
 import { gravarRascunho, gravarSims, lerSims } from './storage.js'
 import { aoVoltar, entregarArquivo } from './native.js'
@@ -55,6 +55,8 @@ export default function App({ rascunho, simsIniciais }) {
 
   const v = useMemo(() => toVals(form), [form])
   const r = useMemo(() => calc(v), [v])
+  const s = resumo(v, r)
+  const editando = atual && sims[atual]
   const itens = useMemo(() => Object.entries(sims).map(([id, d]) => ({ ...d, id })), [sims])
   const inds = useMemo(() => [...new Set(itens.map(x => x.industria).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')), [itens])
 
@@ -67,7 +69,10 @@ export default function App({ rascunho, simsIniciais }) {
 
   const gravar = async (id, d) => {
     try {
-      await alterarSims(o => { o[id] = d })
+      await alterarSims(o => {
+        if (atual && atual !== id) delete o[atual] // editou produto, indústria ou data: troca a antiga pela nova
+        o[id] = d
+      })
       mudar({ atual: id, exemplo: false })
       avisar(`Simulação salva: ${d.produto} · ${d.industria} · ${fmtDate(d.data)}`)
     } catch { avisar('Não foi possível salvar neste aparelho (armazenamento cheio ou bloqueado).') }
@@ -92,7 +97,7 @@ export default function App({ rascunho, simsIniciais }) {
       form: toForm({ ...defaults, ...x.valores }), industria: x.industria, exemplo: false,
       produto: copia ? x.produto + ' (cópia)' : x.produto, data: copia ? today() : x.data, atual: copia ? null : x.id,
     })
-    avisar(copia ? 'Cópia criada — ajuste e salve.' : 'Simulação aberta: ' + x.produto)
+    avisar(copia ? 'Cópia criada — ajuste e salve.' : 'Editando: altere o que precisar e toque em “Salvar alterações”.')
     subir()
   }
   const excluir = x => avisar(`Excluir a simulação de ${x.produto} · ${x.industria} · ${fmtDate(x.data)}?`, 'Excluir', async () => {
@@ -142,9 +147,15 @@ export default function App({ rascunho, simsIniciais }) {
               <datalist id="indList">{inds.map(i => <option key={i} value={i} />)}</datalist>
             </div>
             <div><label htmlFor="data">Data</label><input id="data" type="date" value={data} onChange={e => mudar({ data: e.target.value })} /></div>
-            <div className="acts"><button className="pri" type="submit">Salvar simulação</button><button type="button" onClick={nova}>Nova</button></div>
+            <div className="acts"><button className="pri" type="submit">{editando ? 'Salvar alterações' : 'Salvar simulação'}</button><button type="button" onClick={nova}>Nova</button></div>
           </form>
           <Modo form={form} set={set} onAnexos={() => setJanela('anexos')} />
+          {editando && (
+            <div className="note" id="editBar">
+              <span>Editando a simulação <b>{editando.produto}</b> · {editando.industria} · {fmtDate(editando.data)}. As alterações substituem a simulação ao salvar.</span>
+              <button type="button" className="sm" onClick={nova}>Sair da edição</button>
+            </div>
+          )}
         </div>
         <div className="wrap main">
           <form autoComplete="off" noValidate onSubmit={e => e.preventDefault()}>
@@ -171,8 +182,8 @@ export default function App({ rascunho, simsIniciais }) {
           )}
         </div>
         <button type="button" className="barra" onClick={() => document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' })}>
-          <span>Preço de venda<b>{r.ok ? R(r.preco) : '—'}</b></span>
-          <span>Lucro<b>{r.ok ? R(r.lucro) : '—'}</b></span>
+          <span>{s.digitado ? 'Preço digitado' : 'Preço de venda'}<b>{r.ok ? R(s.P) : '—'}</b></span>
+          <span>Lucro<b>{r.ok ? R(s.lucro) : '—'}</b></span>
           <span className="ver">Ver detalhes</span>
         </button>
       </div>

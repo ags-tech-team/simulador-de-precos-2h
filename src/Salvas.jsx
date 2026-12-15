@@ -60,7 +60,7 @@ export default memo(function Salvas({ itens, atual, inds, abrir, duplicar, exclu
                     <td className="n" data-l="Preço"><b>{x.preco == null ? '—' : R(+x.preco)}</b></td>
                     <td className="n" data-l="Margem">{isFinite(+x.margem) ? pct(+x.margem) : ''}</td>
                     <td className="a">
-                      <button type="button" className="sm" onClick={() => abrir(x)}>Abrir</button>
+                      <button type="button" className="sm" onClick={() => abrir(x)}>Editar</button>
                       <button type="button" className="sm" onClick={() => duplicar(x)}>Duplicar</button>
                       <button type="button" className="sm" onClick={() => excluir(x)}>Excluir</button>
                     </td>

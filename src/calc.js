@@ -65,3 +65,11 @@ export function calc(v,aliq,uf){
  return {isV,aliq,comST,cpf,fora,uf,di,dif,cr,freteCred,c,tx,soma,bruto,cred,verb,liq,imp,ven,ef,pImp,pVen,pM,tot,ok,preco,eq,lucro:preco*pM/100,n};
 }
 export const lab=k=>F.find(f=>f[0]===k)[1];
+
+// Com um preço praticado digitado, o resultado passa a mostrar esse preço, com o lucro e a margem reais dele.
+export function resumo(v,r){
+ const pp=+v.pp||0,digitado=r.ok&&pp>0;
+ if(!digitado)return {digitado,P:r.preco,lucro:r.lucro,margem:r.pM};
+ const lucro=pp-r.liq-pp*(r.pImp+r.pVen)/100;
+ return {digitado,P:pp,lucro,margem:lucro/pp*100};
+}
