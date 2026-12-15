@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.simuladorprecos.app",
+  "appName": "Preços",
+  "webDir": "dist",
+  "plugins": { "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" } }
+}
