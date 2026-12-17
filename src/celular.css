@@ -1,0 +1,40 @@
+/* Ajustes por cima dos estilos originais. src/app/ é regenerado a cada importação; este arquivo não. */
+
+/* textos só para leitor de tela vazavam das tabelas e alargavam a página, escondendo o menu */
+.pdtw,.view,.saved{position:relative}
+.saved{position:fixed}
+.barra{display:none}
+/* a classe "big" (painel aberto) também pegava o estilo de título e trocava a fonte da página toda */
+body.big{font-family:"Instrument Sans Variable",system-ui,sans-serif;font-weight:400;line-height:1.55}
+
+@media(max-width:900px){
+ :root{--base:env(safe-area-inset-bottom,0px)}
+ body{padding-bottom:calc(64px + var(--base))}
+ header .wrap{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+ #side{height:calc(62px + var(--base));padding-bottom:calc(4px + var(--base))}
+ #side button{font-size:10px;letter-spacing:-.02em;padding-inline:0}
+ body.big .filt{grid-template-columns:1fr 1fr!important}
+ body.big .saved{bottom:calc(62px + var(--base))!important}
+ .ov{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+ .kan .kc1 .step{justify-self:stretch;align-self:auto;width:100%!important;max-width:none;margin-left:0!important}
+ /* "Editando" ficava por cima do título */
+ #editBar{position:static!important;transform:none;max-width:none;white-space:normal;margin:10px 0 0;padding:8px 10px;justify-content:space-between}
+ /* aviso temporário acima do menu e da barra de preço */
+ #msg{bottom:calc(72px + var(--base))!important;max-width:calc(100vw - 24px);z-index:30}
+ body.v-calc:not(.big):not(.drw) #msg{bottom:calc(128px + var(--base))!important}
+ /* cartões das simulações salvas: botões sobrepunham os valores */
+ body.big .card{grid-template-columns:32px minmax(0,1fr)!important;align-items:start}
+ body.big .card>div{display:block}
+ body.big .card .ck{grid-row:auto}
+ .kan #inTabs button{white-space:normal;font-size:13px;line-height:1.2;flex:1 1 0}
+ .kan #inTabs .tn{flex:none}
+ .apck label,.apso{white-space:normal}
+
+ /* preço sempre à vista, logo acima do menu */
+ body.v-calc:not(.big):not(.drw){padding-bottom:calc(122px + var(--base))}
+ body.v-calc:not(.big):not(.drw) .barra{position:fixed;z-index:8;left:0;right:0;bottom:calc(62px + var(--base));display:flex;align-items:center;gap:18px;width:100%;min-height:54px;padding:6px 16px;border:0;border-top:2px solid var(--ink);border-radius:0;background:var(--bg);text-align:left}
+ .barra span{font-size:12px;line-height:1.2;font-weight:500;color:var(--mut)}
+ .barra b{display:block;font:800 24px/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif;color:var(--ink);white-space:nowrap}
+ .barra span:first-child b{color:var(--acc)}
+ .barra .ver{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+}

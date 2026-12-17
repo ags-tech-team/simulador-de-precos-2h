@@ -31,15 +31,21 @@ O Android também aceita instalar pelo link: Chrome > menu > **Instalar app**.
 - O que está na tela é salvo a cada mudança e volta igual ao reabrir. As simulações salvas ficam na lista.
 - Tudo fica só no aparelho. O site, o site instalado e o APK contam como lugares separados, mesmo no mesmo celular.
 - Desinstalar o app ou limpar os dados do navegador apaga as simulações. No iPhone, use pela Tela de Início: o Safari pode apagar dados de sites que ficam dias sem uso.
-- Para trocar de aparelho, ou trazer as simulações do site antigo: **Exportar backup** em um e **Importar backup** no outro.
+- Para trocar de aparelho ou se proteger: **Arquivos salvos > Exportar backup** em um e **Importar backup** no outro. Leva simulações, empresas, produtos, pedidos e arquivos enviados.
 
 ## 4. Atualizar
 
 - Site: `git push`. Os aparelhos pegam a versão nova ao abrir com internet (pode valer só na segunda abertura).
 - APK: instale o APK novo por cima do antigo, sem desinstalar. Os dados são mantidos.
-- Pautas e anexos: troque `public/pautas-sc.json` e `public/anexos-lc214.json`. Alíquotas por estado e categorias estão em `src/calc.js`.
+- Versão nova da calculadora (o HTML original): extraia o zip recebido e rode `npm run importar -- caminho/da/pasta`. Confira com `npm run dev` e envie com `git push`.
 
 Não troque `android/app/debug.keystore` nem o `appId`: sem eles, o Android não aceita o APK novo por cima do antigo. Para a Play Store é preciso criar uma chave de release própria.
+
+## Como o projeto está organizado
+
+- `src/app/`: tela, estilos e motor de cálculo, gerados do HTML original por `scripts/importar.mjs`. Não edite à mão: a próxima importação substitui.
+- `src/*.jsx` e `src/*.js`: a parte em React (montagem da tela, rascunho automático, backup, barra de preço) e as adaptações para o Android.
+- `src/celular.css`: ajustes de layout, mantidos entre importações.
 
 ## Rodar no computador
 
